@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
+import fs from 'fs'
 import { Request, Response, NextFunction } from 'express'
 import { UserModel } from 'models/user'
 

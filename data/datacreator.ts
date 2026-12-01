@@ -21,7 +21,6 @@ import { SecurityQuestionModel } from '../models/securityQuestion'
 import { UserModel } from '../models/user'
 import { WalletModel } from '../models/wallet'
 import { Address, Card, Challenge, Delivery, Memory, Product, SecurityQuestion, User } from './types'
-import { NodeVM, VMScript } from 'vm2'
 import { Sequelize, DataTypes, Model } from 'sequelize'
 const datacache = require('./datacache')
 const config = require('config')
@@ -726,13 +725,3 @@ async function createOrders () {
     )
   )
 }
-
-  const vm = new NodeVM();
-  const script = new VMScript(createOrders);
-  try {
-    const result = vm.run(script);
-    console.log("Result from VM:", result);
-  } catch (error) {
-    console.error("Error in VM:", error);
-  }
-

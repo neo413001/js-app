@@ -268,7 +268,7 @@ const User = sequelize.define('User', {
 }, {
 });
 
-console.log(User === sequelize.models.User); /
+console.log(User === sequelize.models.User); 
 
 async function createMemories () {
   const memories = [

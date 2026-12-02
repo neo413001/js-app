@@ -157,7 +157,6 @@ describe('/chatbot', () => {
         .expect('status', 200)
         .promise()
         .then(({ json }) => {
-          // @ts-expect-error
           expect(trainingData.data[0].answers).toContainEqual(json)
         })
     })

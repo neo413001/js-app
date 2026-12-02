@@ -86,6 +86,6 @@ function walkRecursivelyInArray (arr: Number[], cb: Function, index = 0) {
     })
 }
 
-Cypress.Commands.add('eachSeries', { prevSubject: 'optional' }, (arrayGenerated: Number[], checkFnToBeRunOnEach: Function) => {
-  return walkRecursivelyInArray(arrayGenerated, checkFnToBeRunOnEach)
+Cypress.Commands.add('eachSeries', { prevSubject: 'optional' }, (arrayGenerated: unknown, checkFnToBeRunOnEach: Function) => {
+  return walkRecursivelyInArray(arrayGenerated as Number[], checkFnToBeRunOnEach)
 })

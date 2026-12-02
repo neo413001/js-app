@@ -18,7 +18,12 @@ module.exports = {
   },
   parserOptions: {
     ecmaVersion: 2018,
-    project: './tsconfig.json'
+    project: [
+      './tsconfig.json',
+      './test/api/tsconfig.json',
+      './test/cypress/tsconfig.json',
+      './test/server/tsconfig.json'
+    ]
   },
   ignorePatterns: [
     'app/private/**',

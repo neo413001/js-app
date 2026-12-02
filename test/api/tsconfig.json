@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["i18n", "jest", "node", "socket.io", "socket.io-client"]
+  },
+  "include": ["**/*.ts", "../apiTestsSetup*.ts", "../apiTestsTeardown.ts"]
+}

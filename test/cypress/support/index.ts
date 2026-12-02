@@ -30,7 +30,7 @@ declare global {
         password: string
         totpSecret?: string
       }) => void
-      eachSeries: any
+      eachSeries: (checkFnToBeRunOnEach: Function) => Chainable<void>
 
     }
   }

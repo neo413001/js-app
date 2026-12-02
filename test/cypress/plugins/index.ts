@@ -52,8 +52,8 @@ export default (on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions) =
     },
     GetFromMemories (property: string) {
       for (const memory of Config.get<Memory[]>('memories')) {
-        if (memory[property]) {
-          return memory[property]
+        if (memory[property as keyof Memory]) {
+          return memory[property as keyof Memory]
         }
       }
     },

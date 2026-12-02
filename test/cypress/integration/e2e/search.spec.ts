@@ -61,10 +61,10 @@ describe('/rest/products/search', () => {
       cy.request("/rest/products/search?q='))--")
         .its('body')
         .then((sourceContent) => {
-          cy.task('GetPastebinLeakProduct').then((productName: Product) => {
+          cy.task<Product>('GetPastebinLeakProduct').then((productName: Product) => {
             let foundProduct = false
 
-            sourceContent.data.forEach((product) => {
+            sourceContent.data.forEach((product: { name: string }) => {
               if (product.name === productName.name) {
                 foundProduct = true
               }
@@ -88,7 +88,7 @@ describe('/rest/products/search', () => {
       cy.request("/rest/products/search?q='))--")
         .its('body')
         .then((sourceContent) => {
-          cy.task('GetChristmasProduct').then((productName: Product) => {
+          cy.task<Product>('GetChristmasProduct').then((productName: Product) => {
             let foundProduct = false
 
             sourceContent.data.forEach((product: { name: string }) => {
@@ -106,7 +106,7 @@ describe('/rest/products/search', () => {
       cy.request('/api/products')
         .its('body')
         .then((sourceContent) => {
-          cy.task('GetChristmasProduct').then((productName: Product) => {
+          cy.task<Product>('GetChristmasProduct').then((productName: Product) => {
             sourceContent.data.forEach((product: Product) => {
               if (product.name === productName.name) {
                 cy.window().then(async () => {

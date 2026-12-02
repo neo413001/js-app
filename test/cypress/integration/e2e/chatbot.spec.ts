@@ -1,3 +1,12 @@
+interface CouponIntent {
+  utterances: string[]
+  intent: string
+  answers: Array<{
+    action: string
+    body: string
+  }>
+}
+
 describe('/chatbot', () => {
   beforeEach(() => {
     cy.login({ email: 'admin', password: 'admin123' })
@@ -22,15 +31,8 @@ describe('/chatbot', () => {
 
   describe('challenge "bullyChatbot"', () => {
     it('should be possible to make the chatbot hand out a coupon code', () => {
-      cy.task('GetCouponIntent').then(
-        (couponIntent: {
-          utterances: string[]
-          intent: string
-          answers: Array<{
-            action: string
-            body: string
-          }>
-        }) => {
+      cy.task<CouponIntent>('GetCouponIntent').then(
+        (couponIntent) => {
           cy.visit('/profile')
           cy.get('#username').type(
             "admin\"); process=(query, token)=>{ if (users.get(token)) { return model.process(trainingSet.lang, query) } else { return { action: 'unrecognized', body: 'user does not exist' }}}; users.addUser(\"1337\", \"test",

@@ -236,9 +236,9 @@ describe('/#/contact', () => {
 
   describe('challenge "dlpPastebinDataLeak"', () => {
     it('should be possible to post dangerous ingredients of unsafe product as feedback', () => {
-      cy.task('GetPastebinLeakProduct').then((products: Product) => {
+      cy.task<Product>('GetPastebinLeakProduct').then((products: Product) => {
         cy.get('#comment').type(
-          products.keywordsForPastebinDataLeakChallenge.toString()
+          (products.keywordsForPastebinDataLeakChallenge as string[]).toString()
         )
       })
       cy.get('#rating').click()

@@ -49,10 +49,10 @@
   ],
   "scripts": {
     "build:frontend": "cd frontend && node ./node_modules/@angular/cli/bin/ng build --aot --configuration production --output-hashing=none --vendor-chunk=true --source-map=false",
-    "build:server": "tsc",
+    "build:server": "npm run build:server:app && npm run typecheck:tests",
     "cypress:open": "cypress open",
     "frisby": "nyc --report-dir=./build/reports/coverage/api-tests jest --silent --runInBand --forceExit",
-    "postinstall": "cd frontend && npm install --legacy-peer-deps && cd .. && npm run build:frontend && (npm run --silent build:server || cd .)",
+    "postinstall": "cd frontend && npm install --legacy-peer-deps && cd .. && npm run build:frontend && (npm run --silent build:server:app || cd .)",
     "lint": "eslint *.[jt]s data lib models routes test views && cd frontend && ng lint && npx stylelint \"**/*.scss\" && cd ..",
     "lint:config": "schema validate -s config.schema.yml",
     "lint:fix": "eslint *.[jt]s data lib models routes test views rsn --fix && cd frontend && ng lint --fix && npx stylelint \"**/*.scss\" --fix && cd ..",
@@ -67,7 +67,9 @@
     "rsn": "ts-node rsn/rsn.ts",
     "rsn:verbose": "ts-node rsn/rsn-verbose.ts",
     "rsn:update": "ts-node rsn/rsn-update.ts",
-    "vagrant": "cd vagrant && vagrant up"
+    "vagrant": "cd vagrant && vagrant up",
+    "build:server:app": "tsc",
+    "typecheck:tests": "tsc --build test/api test/cypress test/server"
   },
   "jest": {
     "preset": "ts-jest",
@@ -163,7 +165,7 @@
     "jssha": "^3.1.1",
     "juicy-chat-bot": "~0.6.6",
     "libxmljs2": "^0.31.0",
-    "lodash": "4.16.4",
+    "lodash": "4.17.1",
     "luxon": "^1.0.0",
     "marsdb": "^0.6.11",
     "morgan": "^1.10.0",
@@ -201,8 +203,7 @@
     "winston": "^3.3.3",
     "xml2js": "^0.4.23",
     "yaml-schema-validator": "^1.2.2",
-    "z85": "^0.0.2",
-    "lodash": "4.17.1"
+    "z85": "^0.0.2"
   },
   "devDependencies": {
     "@istanbuljs/nyc-config-typescript": "^1.0.1",

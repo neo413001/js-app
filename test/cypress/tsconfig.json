@@ -1,7 +1,7 @@
 {
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "target": "es2018",
-    "lib": ["es5", "dom", "ES2018"],
+    "noEmit": true,
     "types": ["cypress", "node"]
   },
   "include": ["**/*.ts"]

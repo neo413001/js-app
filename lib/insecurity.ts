@@ -20,7 +20,7 @@ const process = require('process')
 
 const publicKey = fs.readFileSync('encryptionkeys/jwt.pub', 'utf8')
 module.exports.publicKey = publicKey
-const privateKey = process.env('PRIVATE_KEY')
+const privateKey = process.env.PRIVATE_KEY
 
 interface ResponseWithUser {
   status: string

@@ -23,7 +23,7 @@ import { Memory, Product } from '../../../data/types'
 import * as utils from '../../../lib/utils'
 const security = require('../../../lib/insecurity')
 
-export default (on, config) => {
+export default (on: Cypress.PluginEvents, config: Cypress.PluginConfigOptions) => {
   on('task', {
     GenerateCoupon (discount: number) {
       return security.generateCoupon(discount)

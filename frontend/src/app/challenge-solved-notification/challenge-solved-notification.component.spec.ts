@@ -120,11 +120,19 @@ describe('ChallengeSolvedNotificationComponent', () => {
   it('should store retrieved continue code as cookie for 1 year', () => {
     challengeService.continueCode.and.returnValue(of('12345'))
 
-    const expires = new Date()
-    component.saveProgress()
-    expires.setFullYear(expires.getFullYear() + 1)
+    // Freeze the clock: the component and this test each create a Date, and without this they can
+    // differ by a millisecond, which made the test fail intermittently.
+    jasmine.clock().install()
+    jasmine.clock().mockDate(new Date())
+    try {
+      const expires = new Date()
+      component.saveProgress()
+      expires.setFullYear(expires.getFullYear() + 1)
 
-    expect(cookieService.put).toHaveBeenCalledWith('continueCode', '12345', { expires })
+      expect(cookieService.put).toHaveBeenCalledWith('continueCode', '12345', { expires })
+    } finally {
+      jasmine.clock().uninstall()
+    }
   })
 
   it('should throw error when not supplied with a valid continue code', () => {
